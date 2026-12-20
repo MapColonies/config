@@ -1,6 +1,7 @@
 import { typeSymbol } from '@map-colonies/schemas/build/schemas/symbol';
 import { JSONSchemaType } from 'ajv';
 import type { Registry } from 'prom-client';
+import type { GetFieldType } from 'lodash';
 
 type Prettify<T> = {
   [K in keyof T]: T[K];
@@ -115,7 +116,7 @@ export interface ConfigInstance<T> {
    * @param path - The path to the desired value.
    * @returns The value at the specified path.
    */
-  get: <TPath extends string>(path: TPath) => _.GetFieldType<T, TPath>;
+  get: <TPath extends string>(path: TPath) => GetFieldType<T, TPath>;
 
   /**
    * Retrieves the entire configuration object.
