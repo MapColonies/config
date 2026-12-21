@@ -18,5 +18,10 @@ export default defineConfig({
       reportOnFailure: true,
     },
     setupFiles: ['./tests/setup/vitest.setup.ts'],
+    typecheck: {
+      enabled: true,
+      include: ['tests/**/*.test-d.ts'],
+      tsconfig: './tests/types-consumer/tsconfig.json',
+    },
   },
 });
